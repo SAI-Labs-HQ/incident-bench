@@ -1,6 +1,6 @@
 """Fetch source pages to the shared incident cache for source checking.
 
-Pages are evidence only; the evaluation itself uses small, checked-in prompts.
+Pages are evidence only; the runnable task uses small, checked-in prompts.
 Re-running keeps existing successful fetches and retries failures.
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ def _fetch(item: tuple[int, str], root: Path) -> dict:
     if target.exists() and target.stat().st_size > 100:
         return {"url": url, "path": target.name, "status": "cached", "bytes": target.stat().st_size}
     try:
-        response = requests.get(url, timeout=25, headers={"User-Agent": "Mozilla/5.0 (incident-bench research)"})
+        response = requests.get(url, timeout=25, headers={"User-Agent": "Mozilla/5.0 (source review)"})
         if response.ok:
             target.write_bytes(response.content)
         return {"url": url, "path": target.name if response.ok else None,

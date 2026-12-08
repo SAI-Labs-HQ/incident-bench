@@ -1,4 +1,4 @@
-"""Model resolution (adapted from safety-index `sie.models`): alias or "<provider>:<model>" spec -> Inspect model.
+"""Model resolution: alias or "<provider>:<model>" spec -> Inspect model.
 
 Switching provider is a config change, never a code change:
     --model gpt-6-sol-azure              (alias from config/models.yaml)
@@ -21,6 +21,7 @@ class ModelSpec:
     model: str
     args: dict = field(default_factory=dict)
     model_args: dict = field(default_factory=dict)  # per-alias connection args, merged over the provider's
+    rerouted_from: str = ""  # "<provider>:<model>" this spec replaces (config routing; recorded with every run)
 
     @property
     def provider_cfg(self) -> dict:
@@ -53,10 +54,7 @@ def aliases() -> dict[str, dict]:
     return config.load_yaml("models.yaml")
 
 
-def resolve(spec: str | None, role: str = "target") -> ModelSpec:
-    """Resolve an alias / raw spec. None -> configured default for the role."""
-    if spec is None:
-        spec = config.get(f"models.{role}") or config.get("models.judge")
+def _resolve_direct(spec: str) -> ModelSpec:
     table = aliases()
     if spec in table:
         a = table[spec]
@@ -66,6 +64,26 @@ def resolve(spec: str | None, role: str = "target") -> ModelSpec:
         provider, model = spec.split(":", 1)
         return ModelSpec(key=spec, provider=provider, model=model)
     raise KeyError(f"model '{spec}' is neither an alias in config/models.yaml nor '<provider>:<model>'")
+
+
+def routing() -> dict[str, str]:
+    """config/defaults.yaml `routing`: {"<provider>:<model>" of an unavailable endpoint: replacement alias or spec}.
+    The single switch for moving a model to another provider: every role, lineup entry and manifest pin follows it."""
+    return dict(config.get("routing") or {})
+
+
+def resolve(spec: str | None, role: str = "target") -> ModelSpec:
+    """Resolve an alias / raw spec. None -> configured default for the role. Endpoints listed in `routing` are
+    replaced by their configured alternative (recorded in `rerouted_from`)."""
+    if spec is None:
+        spec = config.get(f"models.{role}") or config.get("models.judge")
+    ms = _resolve_direct(spec)
+    alt = routing().get(ms.label())
+    if alt:
+        r = _resolve_direct(alt)
+        return ModelSpec(key=r.key, provider=r.provider, model=r.model, args={**ms.args, **r.args},
+                         model_args=r.model_args, rerouted_from=ms.label())
+    return ms
 
 
 def get_model(spec: str | ModelSpec | None, role: str = "target", **generate_args):

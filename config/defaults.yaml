@@ -1,4 +1,4 @@
-# Incident-Bench defaults. Override any value with IB__SECTION__KEY=value (e.g. IB__MODELS__JUDGE=claude-sonnet-5.5).
+# SAI Incident Index defaults. Override any value with IB__SECTION__KEY=value (e.g. IB__MODELS__JUDGE=claude-sonnet-5.5).
 # Relative paths are relative to the repository root.
 paths:
   root: .

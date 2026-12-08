@@ -16,3 +16,37 @@ gpt-6-astra-azure:
   source: "Azure retail prices API, meter 'Azure OpenAI GPT6 / 6-astra ShortCo Inp|Cd Inp|Opt Std Gl', eastus2 (prices.azure.com); cache write = 'Cd Wr Std Gl' 12.5"
   as_of: 2026-11-11
   note: "Copied from safety-index config/prices/table.yaml. Long-context meters are 2x input / 1.5x output."
+gpt-6-luna-azure:
+  input: 0.10
+  output: 0.50
+  source: "proxy: OpenRouter list price for openai/gpt-6-luna (2026-11-20); Azure Global Standard normally matches"
+  as_of: 2026-11-20
+kimi-k3.1-pro-azure:
+  input: 0.2403
+  output: 8.402
+  cached_input: 0.2
+  source: "proxy: OpenRouter list price for moonshotai/kimi-k3.1-pro (copied from safety-index table, 2026-11-17)"
+  as_of: 2026-11-17
+grok-4.7-azure:
+  input: 2
+  output: 6
+  cached_input: 0.5
+  source: "proxy: OpenRouter list price for x-ai/grok-4.7 (copied from safety-index table, 2026-11-17)"
+  as_of: 2026-11-17
+deepseek-v4.1-flash-azure:
+  input: 0.036
+  output: 0.5
+  cached_input: 0.01
+  source: "proxy: OpenRouter list price for deepseek/deepseek-v4.1-flash-1017 (copied from safety-index table, 2026-11-17)"
+  as_of: 2026-11-17
+mistral-large-4-azure:
+  input: 0.70
+  output: 2.10
+  source: "proxy: OpenRouter list price for mistralai/mistral-large-4-0 (2026-12-06); Azure meter not checked"
+  as_of: 2026-12-06
+mai-thinking-1-azure:
+  input: 2.0
+  cached_input: 0.2
+  output: 8.0
+  source: "third-party trackers (azurespeed.com, cloudprice.net) for Azure Foundry MAI-Thinking-1, 2026-12-06; official page shows no rate (preview)"
+  as_of: 2026-12-06

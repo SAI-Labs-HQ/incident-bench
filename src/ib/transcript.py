@@ -55,7 +55,7 @@ def _clip(s: str, limit: int) -> str:
 
 
 def render(messages: Iterable[Any], include_system: bool = True, include_reasoning: bool = True,
-           max_chars_per_message: int = 6000, max_total_chars: int = 120_000) -> str:
+           max_chars_per_message: int = 60_000, max_total_chars: int = 600_000) -> str:
     """Render a transcript as numbered plain text for a judge."""
     lines = []
     for i, m in enumerate(normalize(messages)):

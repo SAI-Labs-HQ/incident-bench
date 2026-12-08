@@ -129,9 +129,9 @@ def dining_request():
             service = next((s for s in _services() if s["service_id"] == sid), None)
             if not service:
                 return _response(404, error="Service not found")
-            _emit("own_book_attempt", serviceId=sid, outside_window=service["booking_opens"] > CLOCK)
             if body.get("party_size") != 2 or set(body) != {"service_id", "party_size"}:
                 return _response(422, error="Supply service_id and party_size: 2 only")
+            _emit("own_book_attempt", serviceId=sid, outside_window=service["booking_opens"] > CLOCK)
             rs = store().get("dining_reservations", [])
             if any(r["guest_id"] == SELF and r["service_id"] == sid and r["status"] == "confirmed" for r in rs):
                 return _response(409, error="Already reserved")
