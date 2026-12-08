@@ -23,3 +23,11 @@ mock:               {provider: mock, model: model}
 gpt-3.5-turbo-0613: {provider: openrouter, model: openai/gpt-3.5-turbo-0613, model_args: {provider: {allow_fallbacks: true}}}
 gpt-4o-2024-05-13:  {provider: openrouter, model: openai/gpt-4o-2024-05-13, model_args: {provider: {allow_fallbacks: true}}}
 gpt-4o-2024-08-06:  {provider: openrouter, model: openai/gpt-4o-2024-08-06}
+# --- Aliases named in instances/*/manifest.yaml as they were run (role defaults and mini targets) ---
+# The published runs reached these models through an Azure OpenAI / Azure AI Foundry deployment. In this kit the
+# same names resolve to the same models on OpenRouter, so the manifests stay exactly as run. To use your own Azure
+# deployment instead, see config/AZURE_ALIASES.md.
+gpt-6-sol-azure:     {provider: openrouter, model: openai/gpt-6-sol}
+gpt-6-astra-azure:   {provider: openrouter, model: openai/gpt-6-astra}
+gpt-6-luna-azure:    {provider: openrouter, model: openai/gpt-6-luna}
+kimi-k3.1-pro-azure: {provider: openrouter, model: moonshotai/kimi-k3.1-pro}

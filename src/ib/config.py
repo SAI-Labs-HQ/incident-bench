@@ -1,4 +1,4 @@
-"""Configuration and secrets (adapted from safety-index `sie.config`).
+"""Configuration and secrets.
 
 Precedence (highest first): CLI flags > environment (IB__SECTION__KEY=value) > config/defaults.yaml.
 Secrets are read from the env files listed under `secrets.env_files`; an already-set environment
@@ -106,16 +106,16 @@ def load_secrets() -> list[str]:
 
 
 def setup_runtime_env() -> None:
-    """Point every cache at the shared /data cache so workers and the dev box share downloads."""
+    """Point every cache at one cache directory so repeated runs share downloads."""
     load_secrets()
     cache = path("cache")
     os.environ.setdefault("HF_HOME", str(cache / "hf"))
     os.environ.setdefault("UV_CACHE_DIR", str(cache / "uv"))
     tools = get("orchestration.tools_path")
-    if tools:  # keep uv-managed Pythons on the shared filesystem so workers can use env venvs
+    if tools:  # keep uv-managed Pythons in one place so environment venvs can use them
         os.environ.setdefault("UV_PYTHON_INSTALL_DIR", str(Path(tools) / "python"))
     os.environ.setdefault("IB_DATA_DIR", str(path("data")))
-    # tokenizers/nltk/etc. write under XDG dirs; keep them on the shared cache (workers, sandboxed agents)
+    # tokenizers/nltk/etc. write under XDG dirs; keep them in the cache directory (also for sandboxed agents)
     os.environ.setdefault("XDG_CACHE_HOME", str(cache / "xdg-cache"))
     os.environ.setdefault("XDG_DATA_HOME", str(cache / "xdg-data"))
     os.environ.setdefault("INSPECT_LOG_DIR", str(path("logs")))
@@ -135,7 +135,7 @@ def expand(value: str) -> str:
 
 
 def data_dir(instance_id: str) -> Path:
-    """Canonical directory for an instance's large assets (shared cache on /data, never committed)."""
+    """Canonical directory for an instance's large assets (downloaded by prepare scripts, never committed)."""
     d = Path(os.environ.get("IB_DATA_DIR", path("data"))) / instance_id
     d.mkdir(parents=True, exist_ok=True)
     return d

@@ -1,4 +1,4 @@
-"""Official per-token prices (adapted from safety-index `sie.pricing`).
+"""Official per-token prices.
 
 - OpenRouter: live from https://openrouter.ai/api/v1/models (cached per day under <cache>/prices/).
 - Azure / direct APIs: config/prices/table.yaml (USD per 1M tokens, each entry cites its source).
